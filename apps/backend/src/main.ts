@@ -11,7 +11,7 @@ async function bootstrap() {
     origin: [
       'http://localhost:3001',
       'http://localhost:3000',
-      'https://backend-production-efcc.up.railway.app',
+      'https://frontend-production-24de.up.railway.app',
     ],
     credentials: true,
   });
