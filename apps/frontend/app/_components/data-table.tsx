@@ -188,11 +188,12 @@ export function DataTable<TData, TValue>({
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
     if (active && over && active.id !== over.id) {
+      const currentGetRowId = getRowId || defaultGetRowId;
       const oldIndex = data.findIndex(
-        (item) => table.getRowId(item, -1, undefined) === active.id,
+        (item) => currentGetRowId(item, -1, undefined) === active.id,
       );
       const newIndex = data.findIndex(
-        (item) => table.getRowId(item, -1, undefined) === over.id,
+        (item) => currentGetRowId(item, -1, undefined) === over.id,
       );
 
       if (oldIndex !== -1 && newIndex !== -1) {
